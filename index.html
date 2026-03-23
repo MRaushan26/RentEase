@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RentEase – Rent Anything, Anywhere, Anytime</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink:       #0d1117;
+    --paper:     #f5f2ec;
+    --teal:      #00b89c;
+    --teal-dark: #008f79;
+    --teal-pale: #e0f7f3;
+    --gold:      #f5a623;
+    --navy:      #1a2744;
+    --mid:       #4a5568;
+    --light:     #e8e4dc;
+    --white:     #ffffff;
+    --r:         14px;
+    --shadow:    0 4px 32px rgba(0,0,0,.10);
+    --shadow-lg: 0 16px 60px rgba(0,0,0,.14);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw; height: 68px;
+    background: rgba(245,242,236,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.5rem;
+    color: var(--navy); letter-spacing: -.5px;
+  }
+  .logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: .9rem; font-weight: 500; color: var(--mid);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: var(--white);
+    padding: .55rem 1.4rem; border-radius: 50px;
+    font-size: .9rem; font-weight: 600;
+    text-decoration: none; transition: background .2s, transform .15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    padding: 100px 6vw 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 40%, rgba(0,184,156,.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(245,166,35,.08) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--teal-pale); color: var(--teal-dark);
+    padding: .35rem 1rem; border-radius: 50px;
+    font-size: .8rem; font-weight: 600; letter-spacing: .5px;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '●'; font-size: .6rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    color: var(--navy); margin-bottom: 1.4rem;
+    letter-spacing: -1.5px;
+  }
+  h1 em { font-style: normal; color: var(--teal); }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--mid);
+    line-height: 1.7; max-width: 480px; margin-bottom: 2.4rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: var(--white);
+    padding: .85rem 2rem; border-radius: 50px;
+    font-size: 1rem; font-weight: 600;
+    text-decoration: none; display: inline-flex; align-items: center; gap: .5rem;
+    transition: background .2s, transform .15s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(0,184,156,.35);
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,184,156,.4); }
+  .btn-secondary {
+    background: transparent; color: var(--navy);
+    padding: .85rem 2rem; border-radius: 50px;
+    font-size: 1rem; font-weight: 600;
+    text-decoration: none; border: 2px solid var(--light);
+    transition: border-color .2s, background .2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); background: var(--teal-pale); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--light);
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 800; color: var(--navy);
+  }
+  .stat-label { font-size: .8rem; color: var(--mid); margin-top: .15rem; }
+
+  /* hero mockup */
+  .hero-visual { position: relative; z-index: 1; }
+  .phone-mockup {
+    background: var(--white);
+    border-radius: 32px;
+    box-shadow: var(--shadow-lg), 0 0 0 8px rgba(0,0,0,.04);
+    overflow: hidden;
+    max-width: 320px; margin: 0 auto;
+    animation: floatPhone 4s ease-in-out infinite;
+  }
+  @keyframes floatPhone { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .phone-header {
+    background: var(--navy); padding: 1.2rem 1.4rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .phone-logo { font-family: 'Syne',sans-serif; font-weight: 800; color: var(--white); font-size: 1.1rem; }
+  .phone-logo span { color: var(--teal); }
+  .phone-body { padding: 1.2rem; }
+  .search-bar {
+    background: var(--paper); border-radius: 10px;
+    padding: .7rem 1rem; display: flex; align-items: center; gap: .6rem;
+    margin-bottom: 1rem;
+  }
+  .search-bar span { font-size: .85rem; color: var(--mid); }
+  .search-icon { color: var(--teal); font-size: 1rem; }
+  .category-chips { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .chip {
+    background: var(--teal-pale); color: var(--teal-dark);
+    padding: .3rem .75rem; border-radius: 50px;
+    font-size: .72rem; font-weight: 600;
+  }
+  .chip.active { background: var(--teal); color: var(--white); }
+  .listing-cards { display: flex; flex-direction: column; gap: .75rem; }
+  .lcard {
+    background: var(--paper); border-radius: 12px;
+    padding: .8rem; display: flex; align-items: center; gap: .8rem;
+  }
+  .lcard-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .lcard-info { flex: 1; }
+  .lcard-name { font-size: .82rem; font-weight: 600; color: var(--navy); }
+  .lcard-meta { font-size: .72rem; color: var(--mid); margin-top: .1rem; }
+  .lcard-price { font-size: .85rem; font-weight: 700; color: var(--teal); white-space: nowrap; }
+  .floating-badge {
+    position: absolute; background: var(--white);
+    border-radius: 12px; padding: .6rem .9rem;
+    box-shadow: var(--shadow); font-size: .78rem; font-weight: 600;
+    display: flex; align-items: center; gap: .4rem;
+    animation: badgePop .6s ease both;
+  }
+  @keyframes badgePop { from{opacity:0;transform:scale(.8)} to{opacity:1;transform:scale(1)} }
+  .fb1 { top: 10%; right: -8%; animation-delay: .8s; }
+  .fb2 { bottom: 18%; left: -10%; animation-delay: 1.2s; }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 90px 6vw; }
+  .section-label {
+    font-size: .78rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--teal); margin-bottom: .8rem;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800; color: var(--navy);
+    line-height: 1.15; letter-spacing: -1px;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--mid);
+    line-height: 1.7; max-width: 560px;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--white); }
+  .how-header { text-align: center; margin-bottom: 4rem; }
+  .how-header .section-sub { margin: 0 auto; }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem; position: relative;
+  }
+  .steps-grid::before {
+    content: '';
+    position: absolute; top: 40px; left: 10%; right: 10%; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--teal) 0, var(--teal) 8px, transparent 8px, transparent 16px);
+    z-index: 0;
+  }
+  .step-card {
+    background: var(--paper); border-radius: var(--r);
+    padding: 2rem 1.5rem; text-align: center;
+    position: relative; z-index: 1;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .step-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .step-num {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--teal); color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+  }
+  .step-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+  .step-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; color:var(--navy); margin-bottom:.5rem; }
+  .step-desc { font-size:.85rem; color:var(--mid); line-height:1.6; }
+
+  /* ── CATEGORIES ── */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem; margin-top: 3rem;
+  }
+  .cat-card {
+    background: var(--white); border-radius: var(--r);
+    padding: 1.5rem 1rem; text-align: center;
+    border: 2px solid transparent;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+    cursor: pointer;
+  }
+  .cat-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: var(--shadow); }
+  .cat-icon { font-size: 2rem; margin-bottom: .7rem; }
+  .cat-name { font-size: .85rem; font-weight: 600; color: var(--navy); }
+  .cat-count { font-size: .75rem; color: var(--mid); margin-top: .2rem; }
+
+  /* ── WHY RENTEASE ── */
+  .why { background: var(--navy); color: var(--white); }
+  .why h2 { color: var(--white); }
+  .why .section-label { color: var(--teal); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.2rem; margin-top: 3rem;
+  }
+  .why-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--r); padding: 1.8rem;
+    transition: background .2s, border-color .2s;
+  }
+  .why-card:hover { background: rgba(0,184,156,.12); border-color: rgba(0,184,156,.4); }
+  .why-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .why-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; color:var(--white); margin-bottom:.5rem; }
+  .why-desc { font-size:.85rem; color:rgba(255,255,255,.6); line-height:1.6; }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--white); }
+  .pricing-header { text-align:center; margin-bottom:3.5rem; }
+  .pricing-header .section-sub { margin: 0 auto; }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1.5rem; max-width: 900px; margin: 0 auto;
+  }
+  .price-card {
+    border: 2px solid var(--light); border-radius: 20px;
+    padding: 2.2rem 1.8rem; position: relative;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .price-card.featured {
+    border-color: var(--teal); background: var(--navy);
+    color: var(--white); transform: scale(1.04);
+  }
+  .price-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+  .recommended {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--ink);
+    padding: .25rem .9rem; border-radius: 50px;
+    font-size: .72rem; font-weight: 700; white-space: nowrap;
+  }
+  .plan-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; margin-bottom:.8rem; }
+  .plan-price {
+    font-family:'Syne',sans-serif; font-weight:800;
+    font-size:2.2rem; color:var(--teal); margin-bottom:.3rem;
+  }
+  .price-card.featured .plan-price { color: var(--teal); }
+  .plan-period { font-size:.8rem; color:var(--mid); margin-bottom:1.5rem; }
+  .price-card.featured .plan-period { color: rgba(255,255,255,.5); }
+  .plan-features { list-style:none; margin-bottom:2rem; }
+  .plan-features li {
+    font-size:.85rem; padding:.45rem 0;
+    border-bottom: 1px solid var(--light);
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .price-card.featured .plan-features li { border-color: rgba(255,255,255,.1); color: rgba(255,255,255,.85); }
+  .plan-features li::before { content:'✓'; color:var(--teal); font-weight:700; flex-shrink:0; }
+  .plan-btn {
+    display: block; text-align: center;
+    padding: .75rem; border-radius: 50px;
+    font-weight: 600; font-size: .9rem;
+    text-decoration: none; transition: all .2s;
+    border: 2px solid var(--teal); color: var(--teal);
+  }
+  .price-card.featured .plan-btn { background: var(--teal); color: var(--white); border-color: var(--teal); }
+  .plan-btn:hover { background: var(--teal); color: var(--white); }
+  .price-card.featured .plan-btn:hover { background: var(--teal-dark); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--paper); }
+  .testi-header { text-align: center; margin-bottom: 3.5rem; }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+  }
+  .testi-card {
+    background: var(--white); border-radius: var(--r);
+    padding: 1.8rem; box-shadow: var(--shadow);
+    transition: transform .2s;
+  }
+  .testi-card:hover { transform: translateY(-4px); }
+  .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; }
+  .testi-text { font-size: .9rem; color: var(--mid); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: .75rem; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: .85rem; color: var(--navy); }
+  .testi-role { font-size: .75rem; color: var(--mid); }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    text-align: center; padding: 90px 6vw;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cta-section h2 { color: var(--white); position: relative; margin: 0 auto 1rem; }
+  .cta-section p { color: rgba(255,255,255,.85); font-size: 1.1rem; margin-bottom: 2.5rem; position: relative; }
+  .cta-btns { display: flex; justify-content: center; gap: 1rem; position: relative; flex-wrap: wrap; }
+  .btn-white {
+    background: var(--white); color: var(--teal-dark);
+    padding: .9rem 2.2rem; border-radius: 50px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,.15);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+  .btn-outline-white {
+    background: transparent; color: var(--white);
+    padding: .9rem 2.2rem; border-radius: 50px;
+    font-weight: 600; font-size: 1rem; text-decoration: none;
+    border: 2px solid rgba(255,255,255,.6);
+    transition: border-color .2s, background .2s;
+  }
+  .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,.6);
+    padding: 60px 6vw 30px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand .logo { font-size: 1.4rem; margin-bottom: 1rem; display: block; }
+  .footer-desc { font-size: .85rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: .9rem;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: .6rem; }
+  .footer-col a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .85rem; transition: color .2s; }
+  .footer-col a:hover { color: var(--teal); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding-top: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: .82rem; }
+  .footer-badges { display: flex; gap: .75rem; }
+  .fbadge {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    padding: .35rem .8rem; border-radius: 6px;
+    font-size: .72rem; color: rgba(255,255,255,.5);
+  }
+
+  /* ── ANIMATIONS on scroll ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 110px; }
+    .hero-visual { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: none; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid::before { display: none; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 0 4vw; }
+    .nav-links { display: none; }
+    section { padding: 60px 4vw; }
+    .hero { padding: 100px 4vw 50px; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Rent<span>Ease</span></div>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">List Your Item →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">India's First Universal Rental Marketplace</div>
+    <h1>Rent <em>Anything</em>,<br/>Anywhere,<br/>Anytime.</h1>
+    <p class="hero-sub">
+      Why buy when you can rent? RentEase connects you with verified owners nearby — 
+      from cameras and laptops to event supplies and vehicles. One platform. Every category.
+    </p>
+    <div class="hero-btns">
+      <a href="#categories" class="btn-primary">🔍 Browse Rentals</a>
+      <a href="#how" class="btn-secondary">How it works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Items Listed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">25+</div>
+        <div class="stat-label">Cities Covered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₹1.5L Cr</div>
+        <div class="stat-label">Market Size</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone-mockup">
+      <div class="phone-header">
+        <div class="phone-logo">Rent<span>Ease</span></div>
+        <span style="color:rgba(255,255,255,.5);font-size:.8rem;">📍 Ludhiana</span>
+      </div>
+      <div class="phone-body">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <span>Search any item near you…</span>
+        </div>
+        <div class="category-chips">
+          <span class="chip active">All</span>
+          <span class="chip">📸 Cameras</span>
+          <span class="chip">🚗 Vehicles</span>
+          <span class="chip">🛋️ Furniture</span>
+        </div>
+        <div class="listing-cards">
+          <div class="lcard">
+            <div class="lcard-icon" style="background:#e0f7f3;">📸</div>
+            <div class="lcard-info">
+              <div class="lcard-name">DSLR Camera Kit</div>
+              <div class="lcard-meta">⭐ 4.9 · 0.8 km away · Verified</div>
+            </div>
+            <div class="lcard-price">₹300/day</div>
+          </div>
+          <div class="lcard">
+            <div class="lcard-icon" style="background:#fff3e0;">💻</div>
+            <div class="lcard-info">
+              <div class="lcard-name">MacBook Pro 14"</div>
+              <div class="lcard-meta">⭐ 4.8 · 1.2 km away · Verified</div>
+            </div>
+            <div class="lcard-price">₹450/day</div>
+          </div>
+          <div class="lcard">
+            <div class="lcard-icon" style="background:#fce4ec;">🛵</div>
+            <div class="lcard-info">
+              <div class="lcard-name">Honda Activa 6G</div>
+              <div class="lcard-meta">⭐ 4.7 · 2.1 km away · Verified</div>
+            </div>
+            <div class="lcard-price">₹350/day</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="floating-badge fb1">✅ KYC Verified Owner</div>
+    <div class="floating-badge fb2">🔒 Deposit Protected</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-header reveal">
+    <div class="section-label">Simple Process</div>
+    <h2>Rent in 4 Easy Steps</h2>
+    <p class="section-sub">From searching to receiving — the entire process is digital, safe, and takes under 15 minutes.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card reveal reveal-delay-1">
+      <div class="step-num">1</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">Search & Discover</div>
+      <div class="step-desc">Search by keyword or category. Filter by location, price, and availability to find exactly what you need.</div>
+    </div>
+    <div class="step-card reveal reveal-delay-2">
+      <div class="step-num">2</div>
+      <div class="step-icon">✅</div>
+      <div class="step-title">Verify & Book</div>
+      <div class="step-desc">View owner profile, ratings, and reviews. Pay securely online with your deposit held safely in escrow.</div>
+    </div>
+    <div class="step-card reveal reveal-delay-3">
+      <div class="step-num">3</div>
+      <div class="step-icon">📦</div>
+      <div class="step-title">Receive & Use</div>
+      <div class="step-desc">Pick up locally or get doorstep delivery. Use the item for your rental duration — extend anytime in-app.</div>
+    </div>
+    <div class="step-card reveal reveal-delay-4">
+      <div class="step-num">4</div>
+      <div class="step-icon">💰</div>
+      <div class="step-title">Return & Rate</div>
+      <div class="step-desc">Return the item, confirm in-app with photos. Your deposit is released automatically within minutes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="reveal">
+    <div class="section-label">What Can You Rent?</div>
+    <h2>Every Category. One Platform.</h2>
+    <p class="section-sub">Browse thousands of verified listings across 10+ categories — all in your city.</p>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card reveal reveal-delay-1"><div class="cat-icon">📸</div><div class="cat-name">Cameras & Photography</div><div class="cat-count">2,400+ items</div></div>
+    <div class="cat-card reveal reveal-delay-1"><div class="cat-icon">💻</div><div class="cat-name">Laptops & Electronics</div><div class="cat-count">3,100+ items</div></div>
+    <div class="cat-card reveal reveal-delay-2"><div class="cat-icon">🚗</div><div class="cat-name">Vehicles</div><div class="cat-count">1,800+ items</div></div>
+    <div class="cat-card reveal reveal-delay-2"><div class="cat-icon">🛋️</div><div class="cat-name">Furniture</div><div class="cat-count">5,200+ items</div></div>
+    <div class="cat-card reveal reveal-delay-3"><div class="cat-icon">🎉</div><div class="cat-name">Event & Party</div><div class="cat-count">4,600+ items</div></div>
+    <div class="cat-card reveal reveal-delay-3"><div class="cat-icon">⚽</div><div class="cat-name">Sports & Fitness</div><div class="cat-count">1,500+ items</div></div>
+    <div class="cat-card reveal reveal-delay-4"><div class="cat-icon">👶</div><div class="cat-name">Baby & Kids</div><div class="cat-count">900+ items</div></div>
+    <div class="cat-card reveal reveal-delay-4"><div class="cat-icon">🔧</div><div class="cat-name">Tools & Equipment</div><div class="cat-count">2,700+ items</div></div>
+    <div class="cat-card reveal reveal-delay-1"><div class="cat-icon">👗</div><div class="cat-name">Clothing & Fashion</div><div class="cat-count">1,200+ items</div></div>
+    <div class="cat-card reveal reveal-delay-2"><div class="cat-icon">🏠</div><div class="cat-name">Spaces & Venues</div><div class="cat-count">680+ items</div></div>
+    <div class="cat-card reveal reveal-delay-3"><div class="cat-icon">🚜</div><div class="cat-name">Agriculture</div><div class="cat-count">340+ items</div></div>
+    <div class="cat-card reveal reveal-delay-4" style="background:var(--teal);border-color:var(--teal);">
+      <div class="cat-icon">➕</div>
+      <div class="cat-name" style="color:var(--white);">List Your Item</div>
+      <div class="cat-count" style="color:rgba(255,255,255,.7);">Start earning today</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY RENTEASE -->
+<section class="why" id="about">
+  <div class="reveal">
+    <div class="section-label">Why Choose Us</div>
+    <h2>Built for Trust.<br/>Built for India.</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.65);">
+      We've solved the real problems that make renting scary — so you can focus on what matters.
+    </p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">KYC Verified Users</div>
+      <div class="why-desc">Every user on RentEase is verified with Aadhaar or PAN. No anonymous transactions — ever.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon">💸</div>
+      <div class="why-title">Secure Deposit System</div>
+      <div class="why-desc">Refundable deposits held in escrow protect item owners. Released automatically on safe return.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-icon">📍</div>
+      <div class="why-title">GPS-Based Discovery</div>
+      <div class="why-desc">Find rental items available closest to you right now. Less travel, faster access, more convenience.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-4">
+      <div class="why-icon">⭐</div>
+      <div class="why-title">Ratings & Reviews</div>
+      <div class="why-desc">Both owners and renters rate each other. Every transaction builds a trusted reputation over time.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon">🌐</div>
+      <div class="why-title">All Categories, One App</div>
+      <div class="why-desc">Don't juggle 5 different apps. Rent everything — from tools to tuxedos — in one single platform.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon">🌱</div>
+      <div class="why-title">Eco-Friendly Sharing</div>
+      <div class="why-desc">Every rental reduces unnecessary buying. Share resources, reduce waste, and earn passive income.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header reveal">
+    <div class="section-label">For Item Owners</div>
+    <h2>Simple, Transparent Pricing</h2>
+    <p class="section-sub">Start listing for free. Upgrade when you grow. No hidden charges, ever.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal reveal-delay-1">
+      <div class="plan-name">🌱 Free</div>
+      <div class="plan-price">₹0</div>
+      <div class="plan-period">per month · forever free</div>
+      <ul class="plan-features">
+        <li>Up to 3 listings</li>
+        <li>Standard visibility</li>
+        <li>Basic analytics</li>
+        <li>KYC verification</li>
+        <li>In-app payments</li>
+      </ul>
+      <a href="#cta" class="plan-btn">Get Started Free</a>
+    </div>
+    <div class="price-card featured reveal reveal-delay-2">
+      <div class="recommended">⭐ Most Popular</div>
+      <div class="plan-name">🚀 Vendor Pro</div>
+      <div class="plan-price">₹499</div>
+      <div class="plan-period">per month · billed monthly</div>
+      <ul class="plan-features">
+        <li>Unlimited listings</li>
+        <li>Priority search placement</li>
+        <li>Full analytics dashboard</li>
+        <li>Verified badge</li>
+        <li>Dedicated support</li>
+        <li>0% commission for 3 months</li>
+      </ul>
+      <a href="#cta" class="plan-btn">Start Pro Trial</a>
+    </div>
+    <div class="price-card reveal reveal-delay-3">
+      <div class="plan-name">🏢 Enterprise</div>
+      <div class="plan-price">₹1,499</div>
+      <div class="plan-period">per month · billed annually</div>
+      <ul class="plan-features">
+        <li>Unlimited + API access</li>
+        <li>Custom integrations</li>
+        <li>Advanced analytics</li>
+        <li>Dedicated account manager</li>
+        <li>Bulk listing import</li>
+      </ul>
+      <a href="#cta" class="plan-btn">Contact Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testi-header reveal">
+    <div class="section-label">Early Users Love It</div>
+    <h2>Real Stories from Real People</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I rented a DSLR for my cousin's wedding for just ₹600. Would have cost me ₹45,000 to buy. RentEase literally saved my pocket!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#e0f7f3;">👨‍💼</div>
+        <div>
+          <div class="testi-name">Arjun Sharma</div>
+          <div class="testi-role">Student, DAV University</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I listed my idle camera and tractor on RentEase. Earned ₹8,000 in the first month without doing anything. Amazing passive income!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#fff3e0;">👩‍🌾</div>
+        <div>
+          <div class="testi-name">Gurpreet Kaur</div>
+          <div class="testi-role">Small Business Owner, Ludhiana</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Rented 200 chairs and a full lighting setup for my daughter's wedding through RentEase. Verified vendors, zero hassle. Highly recommended!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#fce4ec;">👨‍👩‍👧</div>
+        <div>
+          <div class="testi-name">Rajinder Singh</div>
+          <div class="testi-role">Retired Professional, Jalandhar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <h2 class="reveal">Ready to Rent Smarter?</h2>
+  <p class="reveal">Join thousands of users already saving money and earning income on RentEase.</p>
+  <div class="cta-btns reveal">
+    <a href="#" class="btn-white">🔍 Browse Rentals</a>
+    <a href="#" class="btn-outline-white">📦 List Your Item Free</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Rent<span>Ease</span></span>
+      <p class="footer-desc">India's first all-category rental marketplace. Connecting owners and renters across Tier 1 and Tier 2 cities with trust, transparency, and technology.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#">Browse Rentals</a></li>
+        <li><a href="#">List an Item</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Mobile App</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">Electronics</a></li>
+        <li><a href="#">Vehicles</a></li>
+        <li><a href="#">Furniture</a></li>
+        <li><a href="#">Event Items</a></li>
+        <li><a href="#">All Categories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About RentEase</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 RentEase. Built with ❤️ for India. MGN101S · DAV University, Jalandhar</p>
+    <div class="footer-badges">
+      <span class="fbadge">🛡️ KYC Verified</span>
+      <span class="fbadge">🔒 Secure Payments</span>
+      <span class="fbadge">📍 GPS Enabled</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--teal)' : '';
+    });
+    // sticky nav shadow
+    document.querySelector('nav').style.boxShadow =
+      window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,.08)' : 'none';
+  });
+
+  // Category card click ripple
+  document.querySelectorAll('.cat-card').forEach(card => {
+    card.addEventListener('click', function() {
+      this.style.background = 'var(--teal-pale)';
+      this.style.borderColor = 'var(--teal)';
+      setTimeout(() => {
+        this.style.background = '';
+        this.style.borderColor = '';
+      }, 600);
+    });
+  });
+</script>
+</body>
+</html>
